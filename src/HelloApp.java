@@ -1,9 +1,19 @@
 public class HelloApp {
     public static void main(String[] args) {
-        if (args.length >= 1 && args[0] != null && !args[0].trim().isEmpty()) {
-            System.out.println("Hello " + args[0].trim());
-        } else {
-            System.out.println("Hello World");
+        if (args.length == 0) {
+            System.out.println("Hello, World!");
+            return;
+        }
+
+        for (String name : args) {
+            if (name == null) {
+                continue;
+            }
+            name = name.trim();
+            if (name.isEmpty()) {
+                continue;
+            }
+            System.out.println("Hello, " + name + "!");
         }
     }
 }
